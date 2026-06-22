@@ -1,0 +1,40 @@
+{
+  "name": "project-frame",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Federated Ratcheting Architecture for Messaging Encryption",
+  "workspaces": [
+    "shared",
+    "services/homeserver",
+    "services/frontend"
+  ],
+  "scripts": {
+    "build:shared": "cd shared && npm run build",
+    "build:homeserver": "cd services/homeserver && npm run build",
+    "build:frontend": "cd services/frontend && npm run build",
+    "build": "npm run build:shared && npm run build:homeserver && npm run build:frontend",
+    "dev:homeserver": "cd services/homeserver && npm run dev",
+    "dev:frontend": "cd services/frontend && npm run dev",
+    "test:homeserver": "cd services/homeserver && npm test",
+    "test:frontend": "cd services/frontend && CI=true npm test",
+    "test": "npm run test:homeserver && npm run test:frontend",
+    "lint": "npm run lint --workspaces",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "pipeline": "bash scripts/dev-pipeline.sh",
+    "test:all": "bash scripts/test-all.sh",
+    "watch": "bash scripts/watch-build.sh",
+    "check": "npm run build:shared && npm run build:homeserver && cd services/frontend && npx tsc --noEmit"
+  },
+  "overrides": {
+    "nth-check": ">=2.0.1",
+    "postcss": ">=8.4.31",
+    "serialize-javascript": ">=6.0.2",
+    "underscore": ">=1.13.7",
+    "@tootallnate/once": ">=2.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2",
+    "puppeteer": "^24.40.0"
+  }
+}
