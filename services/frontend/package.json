@@ -30,7 +30,7 @@
     "eslint-plugin-react-hooks": "^4.6.2",
     "eslint-plugin-security": "^1.7.1",
     "ts-jest": "^29.4.6",
-    "typescript": "~5.4.5"
+    "typescript": "~5.9.3"
   },
   "browserslist": {
     "production": [
